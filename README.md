@@ -192,9 +192,9 @@ adicionais para executar a aplicação.
 
 ## Acesso à aplicação
 
-O projeto será disponibilizado através do GitHub Pages.
+O projeto está disponível através do GitHub Pages.
 
-Link: [Inserir o endereço após a publicação]
+Link: (https://e-mac18.github.io/financas-em-dia/)
 
 ---
 
