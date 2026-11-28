@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finanças em Dia</title>
+    <link rel="stylesheet" href="estilos.css">
+    <script src="scripts.js" defer></script>
+</head>
+<body>
+    <header class="cabecalho">
+        <div class="marca">
+            <h1>Finanças em Dia</h1>
+            <p>Seu dinheiro, suas escolhas.</p>
+        </div>
+        <button type="button" id="btnTema" aria-pressed="false">Tema escuro</button>
+        <nav aria-label="Menu principal">
+            <a href="#inicio">Início</a>
+            <a href="#orcamento">Orçamento</a>
+            <a href="#investimentos">Investimentos</a>
+            <a href="#simuladores">Simuladores</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section id="inicio" aria-labelledby="saudacao">
+            <h2 id="saudacao">Olá! Vamos organizar suas finanças?</h2>
+            <p>Aprenda a cuidar do seu dinheiro e planeje seus objetivos.</p>
+            <div class="personalizacao">
+                <label for="nome">Seu nome</label>
+                <input type="text" id="nome" placeholder="Digite seu nome" maxlength="80">
+                <button type="button" id="btnSaudacao">Cumprimentar</button>
+                <button type="button" id="btnLimparNome">Limpar</button>
+                <p id="resultadoNome" aria-live="polite"></p>
+            </div>
+            <div class="resumo-financeiro">
+                <article class="cartao indicador">
+                    <h3>Receitas mensais</h3>
+                    <p id="resumoReceita">—</p>
+                </article>
+                <article class="cartao indicador">
+                    <h3>Despesas mensais</h3>
+                    <p id="resumoDespesa">—</p>
+                </article>
+                <article class="cartao indicador">
+                    <h3>Saldo disponível</h3>
+                    <p id="resumoSaldo">—</p>
+                    <p id="resumoSituacao" aria-live="polite">Aguardando cálculo</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Conteúdo e simuladores: lado a lado no desktop. -->
+        <div class="painel">
+            <div class="conteudo-principal">
+                <section id="orcamento">
+                    <h2>Educação financeira</h2>
+                    <button type="button" id="btnInformacoes" aria-controls="artigos" aria-expanded="true">Ocultar informações</button>
+                    <div id="artigos" class="grade-artigos">
+                        <article class="cartao">
+                            <img src="imagens/orcamento.jpg" alt="Caderno de orçamento e calculadora" loading="lazy">
+                            <h3>Organize seu orçamento</h3>
+                            <p>Registre suas receitas e despesas. Separe os gastos essenciais dos opcionais e acompanhe quanto sobra ao final do mês.</p>
+                        </article>
+                        <article class="cartao">
+                            <img src="imagens/economia.jpg" alt="Moedas guardadas para uma meta de economia" loading="lazy">
+                            <h3>Planeje sua economia</h3>
+                            <p>Defina uma meta, escolha um prazo e reserve uma quantia mensal compatível com seu orçamento.</p>
+                        </article>
+                        <article class="cartao">
+                            <img src="imagens/investimentos.jpg" alt="Ilustração de crescimento de um investimento" loading="lazy">
+                            <h3>Conheça os investimentos</h3>
+                            <p>Compare riscos, prazos, liquidez e rendimentos antes de investir. Os juros compostos incidem sobre o saldo acumulado.</p>
+                        </article>
+                        <article class="cartao">
+                            <img src="imagens/endividamento.jpg" alt="Contas e documentos de planejamento de dívidas" loading="lazy">
+                            <h3>Evite o endividamento</h3>
+                            <p>Acompanhe suas obrigações, evite comprometer toda a renda e priorize a regularização de dívidas atrasadas.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <section id="investimentos">
+                    <h2>Modalidades de investimento</h2>
+                    <div class="tabela-responsiva">
+                        <table>
+                            <caption>Taxas mensais fictícias para fins didáticos</caption>
+                            <thead>
+                                <tr><th scope="col">Modalidade</th><th scope="col">Taxa mensal</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Poupança</td><td>0,5%</td></tr>
+                                <tr><td>CDB</td><td>0,8%</td></tr>
+                                <tr><td>LCI</td><td>0,7%</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>As taxas são fictícias e não representam ofertas ou recomendações de investimento.</p>
+                </section>
+            </div>
+
+            <aside id="simuladores" aria-labelledby="tituloSimuladores">
+                <h2 id="tituloSimuladores">Simuladores financeiros</h2>
+                <button type="button" id="btnLimparTudo">Limpar todos os simuladores</button>
+
+                <!-- Funcionalidades 1 e 2: saldo e classificação. -->
+                <section class="cartao simulador">
+                    <h3>Orçamento mensal</h3>
+                    <form id="formOrcamento" novalidate>
+                        <label for="receita">Receita mensal (R$)</label>
+                        <input type="number" id="receita" min="0" step="0.01" required>
+                        <label for="despesa">Despesas mensais (R$)</label>
+                        <input type="number" id="despesa" min="0" step="0.01" required>
+                        <button type="button" id="btnSaldo">Calcular saldo</button>
+                        <button type="button" id="btnLimparOrcamento">Limpar</button>
+                    </form>
+                    <div id="resultadoOrcamento" class="resultado" aria-live="polite"></div>
+                </section>
+
+                <!-- Funcionalidade 3: operadores lógicos. -->
+                <section class="cartao simulador">
+                    <h3>Capacidade de economia</h3>
+                    <p>Utiliza o saldo calculado no orçamento mensal.</p>
+                    <form id="formCapacidade" novalidate>
+                        <label for="dividas">Possui dívidas atrasadas?</label>
+                        <select id="dividas" required>
+                            <option value="">Selecione</option>
+                            <option value="sim">Sim</option>
+                            <option value="nao">Não</option>
+                        </select>
+                        <label for="reserva">Possui reserva financeira?</label>
+                        <select id="reserva" required>
+                            <option value="">Selecione</option>
+                            <option value="sim">Sim</option>
+                            <option value="nao">Não</option>
+                        </select>
+                        <label for="rendaExtra">Possui renda extra?</label>
+                        <select id="rendaExtra" required>
+                            <option value="">Selecione</option>
+                            <option value="sim">Sim</option>
+                            <option value="nao">Não</option>
+                        </select>
+                        <button type="button" id="btnCapacidade">Verificar capacidade</button>
+                        <button type="button" id="btnLimparCapacidade">Limpar</button>
+                    </form>
+                    <div id="resultadoCapacidade" class="resultado" aria-live="polite"></div>
+                </section>
+
+                <!-- Funcionalidade 4: switch. -->
+                <section class="cartao simulador">
+                    <h3>Rendimento mensal</h3>
+                    <form id="formRendimento" novalidate>
+                        <label for="valorInvestimento">Valor do investimento (R$)</label>
+                        <input type="number" id="valorInvestimento" min="0.01" step="0.01" required>
+                        <label for="modalidade">Modalidade</label>
+                        <select id="modalidade" required>
+                            <option value="">Selecione</option>
+                            <option value="poupanca">Poupança</option>
+                            <option value="cdb">CDB</option>
+                            <option value="lci">LCI</option>
+                        </select>
+                        <button type="button" id="btnRendimento">Calcular rendimento</button>
+                        <button type="button" id="btnLimparRendimento">Limpar</button>
+                    </form>
+                    <div id="resultadoRendimento" class="resultado" aria-live="polite"></div>
+                </section>
+
+                <!-- Funcionalidade 5: for e juros compostos. -->
+                <section class="cartao simulador">
+                    <h3>Evolução do investimento</h3>
+                    <form id="formEvolucao" novalidate>
+                        <label for="valorInicial">Investimento inicial (R$)</label>
+                        <input type="number" id="valorInicial" min="0.01" step="0.01" required>
+                        <label for="taxaMensal">Taxa fictícia mensal (%)</label>
+                        <input type="number" id="taxaMensal" min="0" max="100" step="0.01" required>
+                        <label for="meses">Quantidade de meses</label>
+                        <input type="number" id="meses" min="1" max="600" step="1" required>
+                        <button type="button" id="btnEvolucao">Simular evolução</button>
+                        <button type="button" id="btnLimparEvolucao">Limpar</button>
+                    </form>
+                    <div id="resultadoEvolucao" class="resultado" aria-live="polite"></div>
+                    <div id="demonstrativoEvolucao" class="tabela-responsiva" hidden>
+                        <table>
+                            <caption>Evolução mês a mês</caption>
+                            <thead><tr><th scope="col">Mês</th><th scope="col">Saldo acumulado</th></tr></thead>
+                            <tbody id="linhasEvolucao"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Funcionalidade 6: while, sem juros. -->
+                <section class="cartao simulador">
+                    <h3>Meta financeira</h3>
+                    <form id="formMeta" novalidate>
+                        <label for="valorMeta">Valor da meta (R$)</label>
+                        <input type="number" id="valorMeta" min="0.01" step="0.01" required>
+                        <label for="depositoMensal">Depósito mensal (R$)</label>
+                        <input type="number" id="depositoMensal" min="0.01" step="0.01" required>
+                        <button type="button" id="btnMeta">Simular meta</button>
+                        <button type="button" id="btnLimparMeta">Limpar</button>
+                    </form>
+                    <div id="resultadoMeta" class="resultado" aria-live="polite"></div>
+                    <div id="demonstrativoMeta" class="tabela-responsiva" hidden>
+                        <table>
+                            <caption>Depósitos mensais sem juros</caption>
+                            <thead><tr><th scope="col">Mês</th><th scope="col">Valor acumulado</th></tr></thead>
+                            <tbody id="linhasMeta"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="rodape">
+        <p>Finanças em Dia — Seu dinheiro, suas escolhas.</p>
+        <p>Desenvolvido por: Eduardo Carvalho</p>
+        <p>IFPI — Programação para a Web Front-End | Trabalho final</p>
+        <p>Projeto educacional — 2026</p>
+    </footer>
+</body>
+</html>
